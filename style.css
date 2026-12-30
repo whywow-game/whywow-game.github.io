@@ -1,0 +1,59 @@
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(fonts/onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+301,U+401-40C,U+40E-44F,U+451-45C,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(fonts/onest-latin-wght-normal.woff2) format('woff2');unicode-range:U+0-FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+301,U+401-40C,U+40E-44F,U+451-45C,U+2116}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+0-FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light;--ink:#1B0F3B;--dim:#5D5378;--soft:#EDE8FA;--bg:#FFC21A}
+[data-n=seen]{--bg:#7ED6FF}[data-n=feel]{--bg:#FFA3C7}[data-n=reveal]{--bg:#B6F03C}[data-n=past]{--bg:#FFDDA6}
+[data-n=warm]{--bg:#FF9A3D}[data-n=argue]{--bg:#FF6656}[data-n=dream]{--bg:#A596FF}[data-n=laugh]{--bg:#2EE0A0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:#fff;font:500 18px/1.5 Onest,system-ui,sans-serif}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.name{font:800 26px/1 Unbounded,sans-serif;letter-spacing:-.04em;text-decoration:none}
+header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+
+.hero{background:var(--bg);transition:background-color .35s}
+.in{max-width:1080px;margin:0 auto;padding:0 24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:center;padding:16px 0 56px}
+h1{font:800 clamp(min(36px,10.2vw),5vw,58px)/1.08 Unbounded,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.lead{font-size:20px;margin-top:22px;max-width:27em}
+.soon{margin-top:22px;font-weight:700}
+.card{background:#fff;border-radius:36px;padding:32px 28px;min-height:248px;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative}
+.card:after{content:"";position:absolute;left:50%;bottom:-19px;width:36px;height:20px;margin-left:-18px;background:#fff;clip-path:path('M0 0h36C26 2 20 10 18 20 16 10 10 2 0 0z')}
+.card .q{font-size:clamp(25px,3vw,31px);line-height:1.2;font-weight:700;letter-spacing:-.02em;text-wrap:pretty}
+.card .h{color:var(--dim);font-size:16px}
+.duo{display:block;width:240px;height:200px;margin:22px auto 14px}
+button{width:100%;min-height:60px;border:0;border-radius:30px;background:var(--ink);color:#fff;font:700 18px/1 Unbounded,sans-serif;cursor:pointer}
+button:active{transform:scale(.98)}
+button:focus-visible{border-radius:30px}
+
+section.plain{padding:72px 0 0}
+section.plain:last-of-type{padding-bottom:80px}
+h2{font:700 clamp(25px,3vw,34px)/1.2 Unbounded,sans-serif;letter-spacing:-.035em;margin-bottom:20px;text-wrap:balance}
+.plain p{max-width:38em}
+.plain p+p{margin-top:12px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:22px 48px}
+.sets dt{font-weight:700}
+.sets dd{color:var(--dim)}
+footer{background:var(--soft);padding:28px 0}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+
+.doc{background:#fff}
+.doc header,.doc main{max-width:760px;margin:0 auto;padding-inline:24px}
+.doc main{padding-bottom:80px;font-size:17px}
+.doc h1{font-size:clamp(30px,5vw,42px);margin-bottom:20px}
+.doc h2{font-size:22px;margin:40px 0 12px}
+.doc p,.doc ul{margin-bottom:14px}
+.doc ul{padding-left:22px}
+.wide{overflow-x:auto;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid #D9D2EC}
+mark{background:#FFC21A;color:inherit}
+
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr);gap:32px;padding-bottom:40px}.lead{font-size:18px}section.plain{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+table{table-layout:fixed;width:100%}td,th{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:480px){td,th{font-size:15px;padding-right:8px}}
+h1,h2{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:480px){.doc h1,h1.doc{font-size:24px}}

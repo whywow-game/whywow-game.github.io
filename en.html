@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhyWow: a question game for one phone</title>
+<meta name="description" content="WhyWow puts one big question on the screen and gets the whole table talking. One phone, 5,000 questions, no internet needed to play.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero" id="hero" data-n="brag">
+  <div class="in">
+    <header><a class="name" href="en.html">WhyWow</a><a href="./" lang="ru">Русский</a></header>
+    <main class="split">
+      <div>
+        <h1>One phone, one question, then a conversation.</h1>
+        <p class="lead">WhyWow is a question game for friends, families, couples and coworkers. Read the question aloud, answer it, pass the phone. If everyone forgets about the game because the talk got good, it worked.</p>
+        <p class="soon">Coming soon to RuStore for Android.</p>
+      </div>
+      <div>
+        <div class="card" aria-live="polite"><p class="q" id="q">What do you do better than anyone at this table?</p><p class="h" id="h">Read it aloud and go first</p></div>
+        <div id="duo" aria-hidden="true"></div>
+        <button id="next" type="button">Next question</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<section class="plain"><div class="in">
+  <h2>Pick who’s at the table</h2>
+  <dl class="sets">
+    <div><dt>Family night</dt><dd>Kids and adults trade questions. No ads here.</dd></div>
+    <div><dt>Back in the day</dt><dd>Stories about how things used to be.</dd></div>
+    <div><dt>Get to know each other</dt><dd>Easy openers for people who just met.</dd></div>
+    <div><dt>Old friends</dt><dd>For people who think they know all the stories.</dd></div>
+    <div><dt>Big group</dt><dd>Quick questions that get everyone talking.</dd></div>
+    <div><dt>Colleagues</dt><dd>Nothing you’d regret on Monday.</dd></div>
+    <div><dt>For two</dt><dd>A date, a long drive or a quiet evening.</dd></div>
+    <div><dt>Heart to heart</dt><dd>Slower, deeper questions.</dd></div>
+    <div><dt>Debate</dt><dd>Small things worth arguing about.</dd></div>
+    <div><dt>Just for laughs</dt><dd>Silly on purpose.</dd></div>
+  </dl>
+</div></section>
+
+<section class="plain"><div class="in">
+  <h2>Play with names</h2>
+  <p>Add two to ten players and everyone gets cards. Skip a question, toss it to someone else, bounce it back or answer as a pair. A few surprises are hidden in the deck, and the evening ends with a title for each player.</p>
+</div></section>
+
+<section class="plain"><div class="in">
+  <h2>Swipe to set the mood</h2>
+  <p>Swipe right on a question you like and you’ll see more like it. Swipe left and it won’t come back.</p>
+</div></section>
+
+<section class="plain"><div class="in">
+  <h2>No scores, no timer</h2>
+  <p>Nobody wins, and nobody has to hurry. There are 5,000 questions, and you can choose how personal, funny or deep they get. Kids and teens have their own age groups, and there’s a large text setting.</p>
+  <p>The questions are stored on the phone, so you can play on a train, in a cabin or on a plane. English, Spanish, Portuguese and Russian are included.</p>
+</div></section>
+
+<footer><div class="in"><a href="privacy-en.html">Privacy policy</a><span>Contact: <a href="mailto:whywow.game@gmail.com">whywow.game@gmail.com</a></span></div></footer>
+
+<script src="duo.js"></script>
+<script>
+const Q=[
+['brag','What do you do better than anyone at this table?','Read it aloud and go first'],
+['reveal','What does almost everyone do at other people’s homes but never admit?','Answer, then pass the phone'],
+['argue','Double-dipping in the shared sauce is fine if it’s just close friends','Agree or disagree?'],
+['laugh','A burglar broke in and washed all the dishes. Call the police or invite them back?','Pick one and say why'],
+['seen','What should people ask you instead of “How are you?”','Answer, then pass the phone'],
+['warm','Which of us says “oh, it was nothing” after doing something truly impressive?','Name someone and say why'],
+['dream','Everyone gets five hundred words a day and no more. What do you spend yours on?','Answer, then pass the phone'],
+['past','Which summer do you think of as “that summer”?','Answer, then pass the phone'],
+['feel','What did a stranger once say that kept you warm all day?','First, the others guess the answer']];
+const $=i=>document.getElementById(i);let i=0;
+function draw(){const[n,q,h]=Q[i];$('hero').dataset.n=n;$('q').textContent=q;$('h').textContent=h;$('duo').innerHTML=DUO[MOOD[n]]}
+$('next').onclick=()=>{i=(i+1)%Q.length;draw()};draw();
+</script>
+</body>
+</html>
